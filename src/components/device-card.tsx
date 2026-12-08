@@ -35,7 +35,11 @@ export function DeviceCard({ device }: { device: CategorizedDevice }) {
   const released = formatDate(device.released_date);
   const acquired = formatDate(device.purchased_date);
   const chips = specChips(device);
-  const summary = [device.specs?.display, device.specs?.camera && `${device.specs.camera} camera`]
+  const summary = [
+    device.specs?.display,
+    device.specs?.camera && `${device.specs.camera} camera`,
+    device.specs?.switches && `${device.specs.switches} switches`,
+  ]
     .filter(Boolean)
     .join(" · ");
 
