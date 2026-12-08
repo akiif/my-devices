@@ -1,5 +1,4 @@
 import { CurrentYear, YearsSince } from "@/components/current-year";
-import { cn } from "@/lib/utils";
 import { categoryLabels, devices, type Category } from "@/data/devices";
 
 export function Hero() {
@@ -29,20 +28,13 @@ export function Hero() {
           </span>
         </h1>
         <p className="mt-4 max-w-xl text-base text-pretty text-muted-foreground sm:text-lg">
-          A personal archive of the phones, tablets, laptops, consoles and monitors that have passed through my
+          A personal archive of the phones, tablets, laptops, consoles, monitors and keyboards that have passed through my
           hands over the years.
         </p>
 
-        <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4 lg:grid-cols-7">
-          {stats.map((s, i) => (
-            <div
-              key={s.label}
-              // 7 tiles: the first spans two columns so the 2- and 4-column grids fill evenly.
-              className={cn(
-                "bg-background/80 px-5 py-4 backdrop-blur",
-                i === 0 && "col-span-2 lg:col-span-1",
-              )}
-            >
+        <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4 lg:grid-cols-8">
+          {stats.map((s) => (
+            <div key={s.label} className="bg-background/80 px-5 py-4 backdrop-blur">
               <dt className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
                 {s.label}
               </dt>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   Gamepad2,
   GanttChart,
+  Keyboard,
   Laptop,
   Layers,
   LayoutGrid,
@@ -28,6 +29,7 @@ const filters: { value: Filter; label: string; icon: LucideIcon }[] = [
   { value: "laptops", label: "Laptops", icon: Laptop },
   { value: "consoles", label: "Consoles", icon: Gamepad2 },
   { value: "monitors", label: "Monitors", icon: Monitor },
+  { value: "keyboards", label: "Keyboards", icon: Keyboard },
 ];
 
 export function DeviceExplorer() {

@@ -1,11 +1,12 @@
 import consoles from "./consoles";
+import keyboards from "./keyboards";
 import laptops from "./laptops";
 import monitors from "./monitors";
 import phones from "./phones";
 import tablets from "./tablets";
 import type { Device } from "./types";
 
-export type Category = "phones" | "tablets" | "laptops" | "consoles" | "monitors";
+export type Category = "phones" | "tablets" | "laptops" | "consoles" | "monitors" | "keyboards";
 
 export interface CategorizedDevice extends Device {
   category: Category;
@@ -18,6 +19,7 @@ export const categoryLabels: Record<Category, string> = {
   laptops: "Laptop",
   consoles: "Console",
   monitors: "Monitor",
+  keyboards: "Keyboard",
 };
 
 function tag(list: Device[], category: Category): CategorizedDevice[] {
@@ -30,6 +32,7 @@ export const devices: CategorizedDevice[] = [
   ...tag(laptops, "laptops"),
   ...tag(consoles, "consoles"),
   ...tag(monitors, "monitors"),
+  ...tag(keyboards, "keyboards"),
 ].sort((a, b) => b.acquired_year - a.acquired_year || b.id - a.id);
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
