@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Gamepad2,
   GanttChart,
@@ -18,9 +18,15 @@ import { DeviceTimeline } from "@/components/device-timeline";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { devices, type Category } from "@/data/devices";
+import { cn } from "@/lib/utils";
 
 type Filter = "all" | Category;
 type View = "grid" | "timeline";
+
+// How much the filter bar is collapsed to fit its width, from roomiest to tightest:
+// 0 every tab shows its label and count, 1 only the active tab does,
+// 2 icons only, 3 icons only with the view toggle moved onto its own row.
+type Density = 0 | 1 | 2 | 3;
 
 const filters: { value: Filter; label: string; icon: LucideIcon }[] = [
   { value: "all", label: "All", icon: Layers },
@@ -35,6 +41,34 @@ const filters: { value: Filter; label: string; icon: LucideIcon }[] = [
 export function DeviceExplorer() {
   const [filter, setFilter] = useState<Filter>("all");
   const [view, setView] = useState<View>("grid");
+  const [density, setDensity] = useState<Density>(0);
+  const [resizes, setResizes] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+
+  // The bar's width doesn't depend on its contents, so watching it can't feed back into itself.
+  // On every resize start from the roomiest layout again and let the effect below step down.
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+    let width = bar.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (bar.clientWidth === width) return;
+      width = bar.clientWidth;
+      setDensity(0);
+      setResizes((n) => n + 1);
+    });
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, []);
+
+  // Runs before paint, so the intermediate layouts that overflow are never shown.
+  useLayoutEffect(() => {
+    const scroller = scrollerRef.current;
+    if (scroller && density < 3 && scroller.scrollWidth > scroller.clientWidth) {
+      setDensity((d) => Math.min(d + 1, 3) as Density);
+    }
+  }, [density, filter, resizes]);
 
   const visible = filter === "all" ? devices : devices.filter((d) => d.category === filter);
   const count = (f: Filter) =>
@@ -42,21 +76,51 @@ export function DeviceExplorer() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-      <div className="sticky top-14 z-30 -mx-4 mb-8 flex items-center justify-between gap-3 bg-background/70 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-        <Tabs value={filter} onValueChange={(v) => setFilter(v as Filter)} className="min-w-0">
-          <div className="-my-1 overflow-x-auto py-1 [scrollbar-width:none]">
+      <div
+        ref={barRef}
+        className={cn(
+          "sticky top-14 z-30 -mx-4 mb-8 flex items-center justify-between gap-x-3 gap-y-2 bg-background/70 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8",
+          density === 3 && "flex-wrap",
+        )}
+      >
+        {/* flex-1 gives the tabs a width set by the bar rather than by their own contents. */}
+        <Tabs
+          value={filter}
+          onValueChange={(v) => {
+            setFilter(v as Filter);
+            setDensity(0);
+          }}
+          className={cn("min-w-0 flex-1", density === 3 && "basis-full")}
+        >
+          {/* Scrolling is only a fallback: the density steps above normally keep everything visible. */}
+          <div ref={scrollerRef} className="-my-1 overflow-x-auto py-1 [scrollbar-width:none]">
             <TabsList className="h-9!">
               {filters.map((f) => (
                 <TabsTrigger
                   key={f.value}
                   value={f.value}
                   aria-label={f.label}
-                  className="px-2 sm:px-3"
+                  title={density > 0 ? f.label : undefined}
+                  className={density >= 2 ? "px-2" : "px-2 sm:px-3"}
                 >
                   <f.icon />
-                  {/* On phones only the active tab shows its label so all tabs fit. */}
-                  <span className="hidden in-data-active:inline sm:inline">{f.label}</span>
-                  <span className="hidden font-mono text-[0.7rem] text-muted-foreground tabular-nums sm:inline">
+                  <span
+                    className={cn(
+                      "hidden",
+                      // Before hydration (density 0) phones fall back to showing only the active label.
+                      density === 0 && "in-data-active:inline sm:inline",
+                      density === 1 && "in-data-active:inline",
+                    )}
+                  >
+                    {f.label}
+                  </span>
+                  <span
+                    className={cn(
+                      "hidden font-mono text-[0.7rem] text-muted-foreground tabular-nums",
+                      density === 0 && "sm:inline",
+                      density === 1 && "in-data-active:inline",
+                    )}
+                  >
                     {count(f.value)}
                   </span>
                 </TabsTrigger>
@@ -71,7 +135,7 @@ export function DeviceExplorer() {
           value={[view]}
           onValueChange={(v) => v[0] && setView(v[0] as View)}
           aria-label="View"
-          className="shrink-0"
+          className="ml-auto shrink-0"
         >
           <ToggleGroupItem value="grid" aria-label="Grid view" className="h-9 px-2.5">
             <LayoutGrid />
