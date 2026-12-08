@@ -18,7 +18,7 @@ const consoles: Device[] = [
     id: 2,
     name: "Xbox 360 S + Kinect",
     released_date: "June 2010",
-    acquired_year: 2014,
+    acquired_year: 2013,
     specs: {
       processor: "IBM Xenon tri-core 3.2GHz",
       gpu: "ATI Xenon",

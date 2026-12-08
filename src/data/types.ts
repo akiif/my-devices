@@ -5,6 +5,8 @@ export interface DeviceSpecs {
   storage?: string[];
   display?: string;
   camera?: string;
+  // Free-form extras shown as chips, for specs that don't fit the fields above (e.g. monitors).
+  features?: string[];
   spec_sheet_url?: string;
 }
 

@@ -7,9 +7,13 @@ import { cn } from "@/lib/utils";
 export function specChips(device: CategorizedDevice): string[] {
   const s = device.specs;
   const storage = (s?.storage ?? []).map((d) => (/^\d+(MB|GB|TB)$/.test(d) ? `${d} storage` : d));
-  return [s?.processor, s?.gpu, s?.ram && `${s.ram} RAM`, ...storage].filter(
-    (x): x is string => Boolean(x),
-  );
+  return [
+    s?.processor,
+    s?.gpu,
+    s?.ram && `${s.ram} RAM`,
+    ...storage,
+    ...(s?.features ?? []),
+  ].filter((x): x is string => Boolean(x));
 }
 
 export function DeviceImage({ device, className }: { device: CategorizedDevice; className?: string }) {

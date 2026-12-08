@@ -7,6 +7,7 @@ import {
   Laptop,
   Layers,
   LayoutGrid,
+  Monitor,
   Smartphone,
   Tablet,
   type LucideIcon,
@@ -26,6 +27,7 @@ const filters: { value: Filter; label: string; icon: LucideIcon }[] = [
   { value: "tablets", label: "Tablets", icon: Tablet },
   { value: "laptops", label: "Laptops", icon: Laptop },
   { value: "consoles", label: "Consoles", icon: Gamepad2 },
+  { value: "monitors", label: "Monitors", icon: Monitor },
 ];
 
 export function DeviceExplorer() {
