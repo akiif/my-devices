@@ -156,7 +156,7 @@ export function DeviceExplorer({ prices }: { prices?: Prices | null }) {
         {view === "grid" ? (
           <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {visible.map((d) => (
-              <DeviceCard key={d.id} device={d} price={prices?.[d.id]} />
+              <DeviceCard key={d.id} device={d} showPrice={Boolean(prices)} price={prices?.[d.id]} />
             ))}
           </div>
         ) : (

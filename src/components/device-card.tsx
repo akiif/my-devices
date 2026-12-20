@@ -33,7 +33,16 @@ export function DeviceImage({ device, className }: { device: CategorizedDevice; 
   );
 }
 
-export function DeviceCard({ device, price }: { device: CategorizedDevice; price?: Price }) {
+export function DeviceCard({
+  device,
+  showPrice = false,
+  price,
+}: {
+  device: CategorizedDevice;
+  // True on /prices once unlocked; price is then the device's price, if it has one.
+  showPrice?: boolean;
+  price?: Price;
+}) {
   const released = formatDate(device.released_date);
   const acquired = formatDate(device.purchased_date);
   const chips = specChips(device);
@@ -83,22 +92,26 @@ export function DeviceCard({ device, price }: { device: CategorizedDevice; price
           </ul>
         )}
 
-        <dl className="mt-auto grid grid-cols-2 gap-3 border-t border-dashed border-border pt-3 text-xs">
-          <div>
-            <dt className="text-muted-foreground">Released</dt>
-            <dd className="mt-0.5 font-medium">{released ?? "—"}</dd>
-          </div>
-          <div>
-            <dt className="text-muted-foreground">Acquired</dt>
-            <dd className="mt-0.5 font-medium">{acquired ?? device.acquired_year}</dd>
-          </div>
-          {price && (
-            <div className="col-span-2">
-              <dt className="text-muted-foreground">Paid</dt>
-              <dd className="mt-0.5 font-mono font-medium text-brand tabular-nums">{formatPrice(price)}</dd>
+        {/* mt-auto pins this block to the bottom, so it lines up across a row of cards. */}
+        <div className="mt-auto">
+          <dl className="grid grid-cols-2 gap-3 border-t border-dashed border-border pt-3 text-xs">
+            <div>
+              <dt className="text-muted-foreground">Released</dt>
+              <dd className="mt-0.5 font-medium">{released ?? "—"}</dd>
             </div>
+            <div>
+              <dt className="text-muted-foreground">Acquired</dt>
+              <dd className="mt-0.5 font-medium">{acquired ?? device.acquired_year}</dd>
+            </div>
+          </dl>
+          {/* Shown on every card once prices are unlocked, priced or not, so the cards stay even. */}
+          {showPrice && (
+            <dl className="mt-3 border-t border-dashed border-border pt-3 text-xs">
+              <dt className="text-muted-foreground">Price</dt>
+              <dd className="mt-0.5 font-medium tabular-nums">{price ? formatPrice(price) : "—"}</dd>
+            </dl>
           )}
-        </dl>
+        </div>
       </div>
     </a>
   );
