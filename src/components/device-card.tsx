@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { categoryLabels, formatDate, type CategorizedDevice } from "@/data/devices";
 import type { Price } from "@/data/types";
-import { formatPrice } from "@/lib/prices";
+import { formatPrice, priceDetails } from "@/lib/prices";
 import { basePath } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -108,7 +108,13 @@ export function DeviceCard({
           {showPrice && (
             <dl className="mt-3 border-t border-dashed border-border pt-3 text-xs">
               <dt className="text-muted-foreground">Price</dt>
-              <dd className="mt-0.5 font-medium tabular-nums">{price ? formatPrice(price) : "—"}</dd>
+              <dd className="mt-0.5 font-medium tabular-nums">
+                {price ? formatPrice(price) : "—"}
+                {/* Same line as the amount, so a note never makes this card taller than its neighbours. */}
+                {price && priceDetails(price) && (
+                  <span className="font-normal text-muted-foreground"> ({priceDetails(price)})</span>
+                )}
+              </dd>
             </dl>
           )}
         </div>

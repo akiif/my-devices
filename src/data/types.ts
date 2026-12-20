@@ -17,6 +17,10 @@ export interface DeviceSpecs {
 export interface Price {
   amount: number;
   currency: string;
+  // True when the amount is a guess rather than what was actually paid.
+  estimated?: boolean;
+  // A short detail shown next to the price, e.g. "hand-me-down" or "gift".
+  note?: string;
 }
 
 export interface Device {

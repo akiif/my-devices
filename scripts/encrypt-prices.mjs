@@ -6,6 +6,7 @@
 //
 // secrets/prices.json maps device ids (the UUIDs in src/data) to prices:
 //   { "<uuid>": { "name": "Some Phone", "amount": 1999, "currency": "INR" } }
+// Optional: "estimated": true for a guessed amount, "note": "gift" for a short detail.
 // "name" is only there to make the file readable and is dropped before encrypting.
 // Lost it? `yarn prices:decrypt` rebuilds it from public/prices.enc.json.
 
@@ -22,12 +23,14 @@ if (!existsSync(PLAIN)) {
 const raw = JSON.parse(readFileSync(PLAIN, "utf8"));
 const devices = collectDevices();
 const prices = {};
-for (const [id, { amount, currency }] of Object.entries(raw)) {
+for (const [id, { amount, currency, estimated, note }] of Object.entries(raw)) {
   if (!devices.has(id)) fail(`"${id}" in secrets/prices.json is not a device id in src/data.`);
   if (typeof amount !== "number" || !/^[A-Z]{3}$/.test(currency ?? "")) {
     fail(`"${id}" needs a numeric amount and a 3-letter currency code like "INR".`);
   }
-  prices[id] = { amount, currency };
+  if (estimated !== undefined && typeof estimated !== "boolean") fail(`"${id}": "estimated" must be true or false.`);
+  if (note !== undefined && typeof note !== "string") fail(`"${id}": "note" must be text.`);
+  prices[id] = { amount, currency, ...(estimated && { estimated }), ...(note && { note }) };
 }
 
 let password = process.env.PRICES_PASSWORD;

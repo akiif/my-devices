@@ -69,6 +69,11 @@ export function usePrices(): Prices | null {
   return useMemo(() => (raw ? (JSON.parse(raw) as Prices) : null), [raw]);
 }
 
+// "estimated" and the note, e.g. "estimated, gift", or "" when there are none.
+export function priceDetails({ estimated, note }: Price): string {
+  return [estimated && "estimated", note].filter(Boolean).join(", ");
+}
+
 export function formatPrice({ amount, currency }: Price): string {
   const fraction = Number.isInteger(amount) ? 0 : 2;
   return new Intl.NumberFormat(undefined, {

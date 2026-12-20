@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { DeviceImage, specChips } from "@/components/device-card";
 import { categoryLabels, formatDate, type CategorizedDevice } from "@/data/devices";
 import type { Price } from "@/data/types";
-import { formatPrice, type Prices } from "@/lib/prices";
+import { formatPrice, priceDetails, type Prices } from "@/lib/prices";
 
 export function DeviceTimeline({ devices, prices }: { devices: CategorizedDevice[]; prices?: Prices | null }) {
   const byYear = new Map<number, CategorizedDevice[]>();
@@ -55,8 +55,12 @@ function TimelineItem({ device, price }: { device: CategorizedDevice; price?: Pr
             <span className="truncate font-mono text-xs text-muted-foreground">{acquired}</span>
           )}
           {price && (
-            <span className="ml-auto shrink-0 font-mono text-xs font-medium text-brand tabular-nums">
+            <span
+              title={priceDetails(price) || undefined}
+              className="ml-auto shrink-0 font-mono text-xs font-medium text-brand tabular-nums"
+            >
               {formatPrice(price)}
+              {price.estimated && <span className="font-normal text-muted-foreground"> (est.)</span>}
             </span>
           )}
         </div>

@@ -32,9 +32,9 @@ try {
 
 const devices = collectDevices();
 const out = {};
-for (const [id, { amount, currency }] of Object.entries(prices)) {
+for (const [id, { amount, currency, ...details }] of Object.entries(prices)) {
   if (!devices.has(id)) console.warn(`decrypt-prices: "${id}" is no longer a device in src/data, keeping it anyway.`);
-  out[id] = { name: devices.get(id) ?? "(unknown device)", amount, currency };
+  out[id] = { name: devices.get(id) ?? "(unknown device)", amount, currency, ...details };
 }
 
 mkdirSync(dirname(PLAIN), { recursive: true });
