@@ -24,6 +24,18 @@ export const categoryLabels: Record<Category, string> = {
   wearables: "Wearable",
 };
 
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// Timestamp of a "dd/mm/yyyy", "27 September 2025" or "September 2025" date, or null if it isn't one.
+function dateValue(value?: string): number | null {
+  const numeric = value?.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (numeric) return Date.UTC(Number(numeric[3]), Number(numeric[2]) - 1, Number(numeric[1]));
+  const written = value?.match(/^(?:(\d{1,2}) )?([A-Za-z]+) (\d{4})$/);
+  const month = written ? months.indexOf(written[2].slice(0, 3)) : -1;
+  if (!written || month < 0) return null;
+  return Date.UTC(Number(written[3]), month, Number(written[1] ?? 1));
+}
+
 function tag(list: Device[], category: Category): CategorizedDevice[] {
   return list.map((d) => ({ ...d, category, key: `${category}-${d.id}` }));
 }
@@ -36,9 +48,13 @@ export const devices: CategorizedDevice[] = [
   ...tag(monitors, "monitors"),
   ...tag(keyboards, "keyboards"),
   ...tag(wearables, "wearables"),
-].sort((a, b) => b.acquired_year - a.acquired_year || b.id - a.id);
-
-const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+].sort(
+  (a, b) =>
+    b.acquired_year - a.acquired_year ||
+    // Within a year newest purchase first; devices with no purchase date go after the dated ones.
+    (dateValue(b.purchased_date) ?? -Infinity) - (dateValue(a.purchased_date) ?? -Infinity) ||
+    b.id - a.id,
+);
 
 // Data mixes "dd/mm/yyyy" with free-form dates like "January 2024".
 export function formatDate(value?: string): string | null {
