@@ -2,7 +2,7 @@ import type { Device } from "./types";
 
 const tablets: Device[] = [
   {
-    id: 1,
+    id: "e5be4660-4b2b-4023-a9c6-93e6c1e8f648",
     name: "Samsung Galaxy Tab 2 7.0",
     released_date: "April 2012",
     purchased_date: "01/07/2013",

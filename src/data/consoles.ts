@@ -2,7 +2,7 @@ import type { Device } from "./types";
 
 const consoles: Device[] = [
   {
-    id: 1,
+    id: "aabd0c4e-1a67-478e-838d-d489bbdca060",
     name: "PlayStation 2 Slim",
     released_date: "November 2007",
     acquired_year: 2010,
@@ -15,7 +15,7 @@ const consoles: Device[] = [
     img: "/images/devices/consoles/playstation-2-slim.webp",
   },
   {
-    id: 2,
+    id: "c53b52bf-a9d4-4cc8-9100-c62fe48fa9bd",
     name: "Xbox 360 S + Kinect",
     released_date: "June 2010",
     acquired_year: 2013,

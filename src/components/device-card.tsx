@@ -1,6 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { categoryLabels, formatDate, type CategorizedDevice } from "@/data/devices";
+import type { Price } from "@/data/types";
+import { formatPrice } from "@/lib/prices";
 import { basePath } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -31,7 +33,7 @@ export function DeviceImage({ device, className }: { device: CategorizedDevice; 
   );
 }
 
-export function DeviceCard({ device }: { device: CategorizedDevice }) {
+export function DeviceCard({ device, price }: { device: CategorizedDevice; price?: Price }) {
   const released = formatDate(device.released_date);
   const acquired = formatDate(device.purchased_date);
   const chips = specChips(device);
@@ -90,6 +92,12 @@ export function DeviceCard({ device }: { device: CategorizedDevice }) {
             <dt className="text-muted-foreground">Acquired</dt>
             <dd className="mt-0.5 font-medium">{acquired ?? device.acquired_year}</dd>
           </div>
+          {price && (
+            <div className="col-span-2">
+              <dt className="text-muted-foreground">Paid</dt>
+              <dd className="mt-0.5 font-mono font-medium text-brand tabular-nums">{formatPrice(price)}</dd>
+            </div>
+          )}
         </dl>
       </div>
     </a>

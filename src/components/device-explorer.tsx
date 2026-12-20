@@ -19,6 +19,7 @@ import { DeviceTimeline } from "@/components/device-timeline";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { devices, type Category } from "@/data/devices";
+import type { Prices } from "@/lib/prices";
 import { cn } from "@/lib/utils";
 
 type Filter = "all" | Category;
@@ -40,7 +41,8 @@ const filters: { value: Filter; label: string; icon: LucideIcon }[] = [
   { value: "wearables", label: "Wearables", icon: Watch },
 ];
 
-export function DeviceExplorer() {
+// prices is only passed on the /prices page, once unlocked.
+export function DeviceExplorer({ prices }: { prices?: Prices | null }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [view, setView] = useState<View>("grid");
   const [density, setDensity] = useState<Density>(0);
@@ -154,11 +156,11 @@ export function DeviceExplorer() {
         {view === "grid" ? (
           <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {visible.map((d) => (
-              <DeviceCard key={d.key} device={d} />
+              <DeviceCard key={d.id} device={d} price={prices?.[d.id]} />
             ))}
           </div>
         ) : (
-          <DeviceTimeline devices={visible} />
+          <DeviceTimeline devices={visible} prices={prices} />
         )}
       </div>
     </section>

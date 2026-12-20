@@ -2,7 +2,7 @@ import type { Device } from "./types";
 
 const keyboards: Device[] = [
   {
-    id: 1,
+    id: "e545bb01-475c-4eb7-a04d-2fd6e7d808d6",
     name: "AULA F87",
     released_date: "2024",
     purchased_date: "02/05/2025",
@@ -25,7 +25,7 @@ const keyboards: Device[] = [
     img: "/images/devices/keyboards/aula-f87-smoke-blue.webp",
   },
   {
-    id: 2,
+    id: "1d9e66d6-418a-4846-8c53-6493a0ee9d7a",
     name: "Epomaker TH99 Pro",
     released_date: "January 2026",
     purchased_date: "21/11/2026",

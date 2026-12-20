@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { PriceUnlockProvider } from "@/components/price-unlock";
 import { ThemeProvider } from "@/components/theme-provider";
 import { basePath } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -33,7 +34,9 @@ export default function RootLayout({
       className={cn("font-sans antialiased", geist.variable, geistMono.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <PriceUnlockProvider>{children}</PriceUnlockProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

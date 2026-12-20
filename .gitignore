@@ -28,3 +28,9 @@ next-env.d.ts
 *.njsproj
 *.sln
 *.sw?
+
+# Plaintext prices: never commit. Only public/prices.enc.json is published.
+/secrets/*
+.env
+.env.*
+!/secrets/prices.example.json

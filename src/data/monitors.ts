@@ -2,7 +2,7 @@ import type { Device } from "./types";
 
 const monitors: Device[] = [
   {
-    id: 1,
+    id: "6724c1c8-1468-4538-a1ae-aa50afcadbbd",
     name: "LG UltraGear 24GN60R",
     released_date: "October 2022",
     purchased_date: "15/08/2023",

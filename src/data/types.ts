@@ -11,21 +11,23 @@ export interface DeviceSpecs {
   spec_sheet_url?: string;
 }
 
-// What was paid, in the currency it was paid in (ISO 4217 code, e.g. "INR", "SAR"). Not shown on the site yet.
+// What was paid, in the currency it was paid in (ISO 4217 code, e.g. "INR", "SAR").
+// Never stored on Device: prices live in the gitignored secrets/prices.json and ship only
+// encrypted (public/prices.enc.json), decrypted in the browser on the /prices page.
 export interface Price {
   amount: number;
   currency: string;
 }
 
 export interface Device {
-  id: number;
+  // A random UUID (crypto.randomUUID()), unique across every category. Prices are keyed by it.
+  id: string;
   name: string;
   purchased_date?: string;
   released_date?: string;
   acquired_year: number;
   usedTill?: string;
   note?: string;
-  price?: Price;
   specs?: DeviceSpecs;
   link: string;
   img: string;

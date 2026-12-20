@@ -11,7 +11,6 @@ export type Category = "phones" | "tablets" | "laptops" | "consoles" | "monitors
 
 export interface CategorizedDevice extends Device {
   category: Category;
-  key: string;
 }
 
 export const categoryLabels: Record<Category, string> = {
@@ -36,8 +35,14 @@ function dateValue(value?: string): number | null {
   return Date.UTC(Number(written[3]), month, Number(written[1] ?? 1));
 }
 
+// Position within its own data file, used to break ties when sorting (later entries first).
+const listOrder = new Map<string, number>();
+
 function tag(list: Device[], category: Category): CategorizedDevice[] {
-  return list.map((d) => ({ ...d, category, key: `${category}-${d.id}` }));
+  return list.map((d, i) => {
+    listOrder.set(d.id, i);
+    return { ...d, category };
+  });
 }
 
 export const devices: CategorizedDevice[] = [
@@ -53,7 +58,7 @@ export const devices: CategorizedDevice[] = [
     b.acquired_year - a.acquired_year ||
     // Within a year newest purchase first; devices with no purchase date go after the dated ones.
     (dateValue(b.purchased_date) ?? -Infinity) - (dateValue(a.purchased_date) ?? -Infinity) ||
-    b.id - a.id,
+    listOrder.get(b.id)! - listOrder.get(a.id)!,
 );
 
 // Data mixes "dd/mm/yyyy" with free-form dates like "January 2024".

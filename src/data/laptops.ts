@@ -2,7 +2,7 @@ import type { Device } from "./types";
 
 const laptops: Device[] = [
   {
-    id: 1,
+    id: "c57507e0-204d-4648-b48b-58e9fa24b561",
     name: "HP OMEN 15-ce002nx",
     released_date: "2017",
     purchased_date: "22/08/2018",
@@ -18,7 +18,7 @@ const laptops: Device[] = [
     img: "/images/devices/laptops/hp-omen-15.webp",
   },
   {
-    id: 2,
+    id: "91913423-61b0-4d7d-bbcf-f83fe4546ecc",
     name: "Lenovo Yoga Slim 7i Pro",
     released_date: "2020",
     purchased_date: "10/08/2022",
@@ -34,7 +34,7 @@ const laptops: Device[] = [
     img: "/images/devices/laptops/lenovo-yoga-slim-7i-pro.webp",
   },
   {
-    id: 3,
+    id: "8c424892-75fa-4040-b337-2d79ed8d7899",
     name: "MSI Sword 16 HX B14V",
     purchased_date: "27 September 2025",
     released_date: "January 2024",

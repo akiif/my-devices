@@ -2,7 +2,7 @@ import type { Device } from "./types";
 
 const phones: Device[] = [
   {
-    id: 1,
+    id: "ffeabcd9-fa97-4cdd-9771-365356e734b9",
     name: "Nokia N73",
     released_date: "June 2006",
     purchased_date: "",
@@ -18,7 +18,7 @@ const phones: Device[] = [
     img: "/images/devices/phones/nokia-n73.webp",
   },
   {
-    id: 2,
+    id: "40cdc7da-26ce-4893-b1ad-9263e06f0434",
     name: "Samsung Galaxy Mini 2",
     released_date: "March 2012",
     purchased_date: "",
@@ -35,7 +35,7 @@ const phones: Device[] = [
     img: "/images/devices/phones/samsung_galaxy_mini2.webp",
   },
   {
-    id: 3,
+    id: "573a7092-902e-42dd-af48-cee7b77d1f26",
     name: "Sony Ericsson Xperia PLAY",
     released_date: "March 2011",
     purchased_date: "",
@@ -52,7 +52,7 @@ const phones: Device[] = [
     img: "/images/devices/phones/sony-ericsson-xperia-play.webp",
   },
   {
-    id: 4,
+    id: "4fc9d278-3788-4c4b-88a0-a0d55d7fd58a",
     name: "Samsung Galaxy A5 (2015)",
     released_date: "December 2014",
     purchased_date: "28/07/2015",
@@ -69,7 +69,7 @@ const phones: Device[] = [
     img: "/images/devices/phones/samsung-galaxy-a5.webp",
   },
   {
-    id: 5,
+    id: "e4019935-29f1-4faa-aea5-0c71502bf44f",
     name: "Samsung Galaxy A7 (2017)",
     released_date: "February 2017",
     purchased_date: "24/09/2017",
@@ -86,7 +86,7 @@ const phones: Device[] = [
     img: "/images/devices/phones/samsung-galaxy-a7-2017.webp",
   },
   {
-    id: 6,
+    id: "3b73e8a4-af5d-4519-a51c-fcc1b5d7bc2c",
     name: "Poco F1",
     released_date: "August 2018",
     purchased_date: "03/02/2019",
@@ -103,7 +103,7 @@ const phones: Device[] = [
     img: "/images/devices/phones/poco-f1.webp",
   },
   {
-    id: 7,
+    id: "c308108b-dfe9-4145-af7b-bd5ee02bde85",
     name: "OnePlus 8",
     released_date: "April 2020",
     purchased_date: "10/08/2020",
@@ -120,7 +120,7 @@ const phones: Device[] = [
     img: "/images/devices/phones/oneplus8.webp",
   },
   {
-    id: 8,
+    id: "cdaa5bfe-d710-43d5-b6ef-cda499bfa9f9",
     name: "Poco X3",
     released_date: "September 2020",
     purchased_date: "04/10/2020",
@@ -138,7 +138,7 @@ const phones: Device[] = [
     note: "Spare Phone",
   },
   {
-    id: 9,
+    id: "dfce60c5-eddf-4bc8-9618-1f07f0d61241",
     name: "OnePlus 11",
     released_date: "09/01/2023",
     purchased_date: "08/11/2023",
@@ -156,7 +156,7 @@ const phones: Device[] = [
     img: "/images/devices/phones/oneplus-11.webp",
   },
   {
-    id: 10,
+    id: "91df8b68-0646-404e-bd3a-44fc08d49188",
     name: "Samsung Galaxy S26 Ultra",
     released_date: "25/02/2026",
     purchased_date: "30/03/2026",

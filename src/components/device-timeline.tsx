@@ -2,8 +2,10 @@ import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { DeviceImage, specChips } from "@/components/device-card";
 import { categoryLabels, formatDate, type CategorizedDevice } from "@/data/devices";
+import type { Price } from "@/data/types";
+import { formatPrice, type Prices } from "@/lib/prices";
 
-export function DeviceTimeline({ devices }: { devices: CategorizedDevice[] }) {
+export function DeviceTimeline({ devices, prices }: { devices: CategorizedDevice[]; prices?: Prices | null }) {
   const byYear = new Map<number, CategorizedDevice[]>();
   for (const d of devices) {
     byYear.set(d.acquired_year, [...(byYear.get(d.acquired_year) ?? []), d]);
@@ -24,7 +26,7 @@ export function DeviceTimeline({ devices }: { devices: CategorizedDevice[] }) {
 
           <div className="grid gap-3 md:pl-4 lg:grid-cols-2">
             {items.map((d) => (
-              <TimelineItem key={d.key} device={d} />
+              <TimelineItem key={d.id} device={d} price={prices?.[d.id]} />
             ))}
           </div>
         </li>
@@ -33,7 +35,7 @@ export function DeviceTimeline({ devices }: { devices: CategorizedDevice[] }) {
   );
 }
 
-function TimelineItem({ device }: { device: CategorizedDevice }) {
+function TimelineItem({ device, price }: { device: CategorizedDevice; price?: Price }) {
   const acquired = formatDate(device.purchased_date);
   const released = formatDate(device.released_date);
   const chips = specChips(device);
@@ -51,6 +53,11 @@ function TimelineItem({ device }: { device: CategorizedDevice }) {
           <Badge variant="secondary">{categoryLabels[device.category]}</Badge>
           {acquired && (
             <span className="truncate font-mono text-xs text-muted-foreground">{acquired}</span>
+          )}
+          {price && (
+            <span className="ml-auto shrink-0 font-mono text-xs font-medium text-brand tabular-nums">
+              {formatPrice(price)}
+            </span>
           )}
         </div>
         <div className="flex items-start justify-between gap-2">
