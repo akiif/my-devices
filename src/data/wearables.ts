@@ -36,7 +36,7 @@ const wearables: Device[] = [
         "Smart band",
         "212 x 520",
         "2000 nits",
-        "HyperOS",
+        "HyperOS 4.0",
         "233mAh · 21 days",
         "Magnetic charging",
         "5ATM",
