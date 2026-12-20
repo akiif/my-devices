@@ -11,6 +11,7 @@ import {
   Monitor,
   Smartphone,
   Tablet,
+  Watch,
   type LucideIcon,
 } from "lucide-react";
 import { DeviceCard } from "@/components/device-card";
@@ -36,6 +37,7 @@ const filters: { value: Filter; label: string; icon: LucideIcon }[] = [
   { value: "consoles", label: "Consoles", icon: Gamepad2 },
   { value: "monitors", label: "Monitors", icon: Monitor },
   { value: "keyboards", label: "Keyboards", icon: Keyboard },
+  { value: "wearables", label: "Wearables", icon: Watch },
 ];
 
 export function DeviceExplorer() {

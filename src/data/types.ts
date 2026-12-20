@@ -11,6 +11,12 @@ export interface DeviceSpecs {
   spec_sheet_url?: string;
 }
 
+// What was paid, in the currency it was paid in (ISO 4217 code, e.g. "INR", "SAR"). Not shown on the site yet.
+export interface Price {
+  amount: number;
+  currency: string;
+}
+
 export interface Device {
   id: number;
   name: string;
@@ -19,6 +25,7 @@ export interface Device {
   acquired_year: number;
   usedTill?: string;
   note?: string;
+  price?: Price;
   specs?: DeviceSpecs;
   link: string;
   img: string;
